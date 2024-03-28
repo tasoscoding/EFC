@@ -85,7 +85,7 @@ namespace Modbus_Poll_CS
             //return the CRC values:
 
             ushort CRCFull = 0xFFFF;
-            byte CRCHigh = 0xFF, CRCLow = 0xFF;
+            //byte CRCHigh = 0xFF, CRCLow = 0xFF;
             char CRCLSB;
 
             for (int i = 0; i < (message.Length) - 2; i++)
@@ -101,8 +101,8 @@ namespace Modbus_Poll_CS
                         CRCFull = (ushort)(CRCFull ^ 0xA001);
                 }
             }
-            CRC[1] = CRCHigh = (byte)((CRCFull >> 8) & 0xFF);
-            CRC[0] = CRCLow = (byte)(CRCFull & 0xFF);
+            CRC[1] = (byte)((CRCFull >> 8) & 0xFF);  // = CRCHigh
+            CRC[0] = (byte)(CRCFull & 0xFF);  // = CRCLow
         }
         #endregion
 

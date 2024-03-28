@@ -2,10 +2,24 @@ using System;
 
 namespace EFC
 {
-    [System.Serializable]
+    [Serializable]
     public class EngineMessageException : System.Exception
     {
-        public EngineMessageException() { }
+        public string keyword;
+
+        public static EngineMessageException offline(string message)
+        {
+            EngineMessageException e = new EngineMessageException(message);
+            e.keyword = "offline";
+            return e;
+        }
+
+        public string toMotorErrorMessage()
+        {
+            return "\"MotorError\": " +
+                (new MotorError(keyword, Message)).jsonSerialize();
+        }
+
         public EngineMessageException( string message ) : base( message ) { }
         public EngineMessageException( string message, System.Exception inner ) : base( message, inner ) { }
         protected EngineMessageException(
@@ -22,7 +36,6 @@ namespace EFC
         Fault = 4,
         Accelerating = 8,
         Decelerating = 10,
-        SpeedReached = 1,
         DcBreaking = 14
     }
 
@@ -51,7 +64,5 @@ namespace EFC
 
         EngineModel GetInverterModel();
         EngineVersion GetInverterVersion();
-        void SetReferneceFrequenct(int newFrequency);
-
     }
 }
