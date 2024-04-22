@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace EFC.Controllers.Api;
 
+[Route("api/motor")]
 public class MotorController : ControllerBase
 {
     readonly EngineManager engineManager;
@@ -15,7 +16,7 @@ public class MotorController : ControllerBase
     }
 
     [HttpGet]
-    [Route("api/motor/status")]
+    [Route("status")]
     public IActionResult Status()
     {
         try
@@ -32,7 +33,7 @@ public class MotorController : ControllerBase
     }
 
     [HttpPost]
-    [Route("api/motor/start")]
+    [Route("start")]
     public IActionResult Start()
     {
         try
@@ -47,7 +48,7 @@ public class MotorController : ControllerBase
     }
 
     [HttpPost]
-    [Route("api/motor/stop")]
+    [Route("stop")]
     public IActionResult Stop()
     {
         try
@@ -62,7 +63,7 @@ public class MotorController : ControllerBase
     }
 
     [HttpPost]
-    [Route("api/motor/reverse")]
+    [Route("reverse")]
     public IActionResult Reverse()
     {
         try
@@ -77,7 +78,7 @@ public class MotorController : ControllerBase
     }
 
     [HttpPost]
-    [Route("api/motor/reset")]
+    [Route("reset")]
     public IActionResult Reset()
     {
         try
@@ -92,7 +93,7 @@ public class MotorController : ControllerBase
     }
 
     [HttpPost]
-    [Route("api/motor/emergencystop")]
+    [Route("emergencystop")]
     public IActionResult EmergencyStop()
     {
         try
@@ -107,7 +108,7 @@ public class MotorController : ControllerBase
     }
 
     [HttpGet]
-    [Route("api/motor/getfrequency")]
+    [Route("frequency")]
     public IActionResult GetFrequency()
     {
         try
@@ -121,7 +122,7 @@ public class MotorController : ControllerBase
     }
 
     [HttpPost]
-    [Route("api/motor/setfrequency")]
+    [Route("frequency")]
     public IActionResult SetFrequency(float frequency)
     {
         try
@@ -136,14 +137,14 @@ public class MotorController : ControllerBase
     }
 
     [HttpGet]
-    [Route("api/motor/getrpmreading")]
+    [Route("rpm")]
     public IActionResult GetRpmReading()
     {
         return Ok(engineManager.GetRpmReading());
     }
 
     [HttpPost]
-    [Route("api/motor/setrpmreading")]
+    [Route("rpm")]
     public IActionResult SetRpmReading(float rpm)
     {
         engineManager.SetRpmReading(rpm);
@@ -151,7 +152,7 @@ public class MotorController : ControllerBase
     }
 
     [HttpGet]
-    [Route("api/motor/getrpmtarget")]
+    [Route("getrpmtarget")]
     public IActionResult GetRpmTarget()
     {
         try
@@ -165,7 +166,7 @@ public class MotorController : ControllerBase
     }
 
     [HttpPost]
-    [Route("api/motor/setrpmtarget")]
+    [Route("setrpmtarget")]
     public IActionResult SetRpmTarget(float rpm)
     {
         engineManager.SetRpmTarget(rpm);
