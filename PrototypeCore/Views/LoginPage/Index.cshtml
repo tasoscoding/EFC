@@ -1,0 +1,37 @@
+﻿@{
+    ViewBag.Title = "Login";
+}
+
+<script type="text/javascript">
+    async function login() {
+        const passwordTxt = document.getElementById('passwordTxt');
+        const passwordValidation = document.getElementById('passwordValidation');
+        
+        const password = passwordTxt.value;
+        const response = await fetch(
+            '@(ViewBag.ApiUrl)/auth',
+            { method: 'POST', body: JSON.stringify({ password }) }
+        );
+        const auth = response.json();
+        
+        if (!auth.success) {
+            passwordValidation.innerHTML = 'Invalid credentials';
+            return;
+        }
+        
+        localStorage.setItem('apiAuthToken', auth.token);
+        window.location.assign('MotorInterface.cshtml');
+    }
+</script>
+<h3>Energy Flow Control</h3>
+<div>
+    Password: <input id="passwordTxt" type="password" /></span>
+    <button onclick="login()" />
+    <span id="passwordValidation"></span>
+</div>
+@if (ViewBag.AllowGuests)
+{
+    <div>
+        @Html.ActionLink("Enter as guest »", "Index", "MotorInterface")
+    </div>
+}

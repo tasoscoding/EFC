@@ -1,0 +1,84 @@
+﻿@{
+    ViewBag.Title = "Motor Interface";
+}
+
+<script type="text/javascript">
+    const motorApi = {
+        get: async (property) => {
+            const response = await fetch(`@(ViewBag.ApiUrl)/motor/${property}`);
+            return response.text();
+        },
+        set: async (property, value = undefined) => {
+            const response = await fetch(`@(ViewBag.ApiUrl)/motor/${property}`, { method: 'POST', body: value });
+            getElementById('outputbox').innerHtml += response.text() + '<br />';
+        }
+    };
+
+    const getFrequency = async () => {
+        const reading = await motorApi.get('frequency');
+        document.getElementById('freqgetbox').textContent = reading;
+    }
+
+    const setFrequency = async () => {
+        const freqsetbox = document.getElementById('freqsetbox');
+        const freq = parseFloat(freqsetbox.value);
+        await motorApi.set('frequency', freq.toString())
+    }
+
+    const getRpm = async () => {
+        const reading = await motorApi.get('rpm');
+        document.getElementById('rpmreadingbox').textContent = reading;
+    }
+
+    const setRpm = async () => {
+        const rpmsetbox = document.getElementById('rpmsetbox');
+        const rpm = parseFloat(rpmsetbox.value);
+        await motorApi.set('rpm', rpm.toString());
+    }
+
+    const getStatus = async () => {
+        const reading = await motorApi.get('status');
+        document.getElementById('statusBox').textContent = reading;
+    }
+
+    const poll = async () => {
+        setInterval(async () => {
+            await Promise.all([
+                getStatus(),
+                getFrequency(),
+                getRpm(),
+            ]);
+        }, 3000);
+    };
+
+    document.addEventListener('DOMContentLoaded', poll);
+</script>
+
+<h3>EFC - Motor Control Interface</h3>
+<div>
+    Motor status: <span id="statusBox"></span> at <span id="freqgetbox"></span> Hz, <span id="rpmreadingbox"></span> RPM
+</div>
+<div>
+    <span><button onclick="motorApi.set('start')'">Start</button></span>
+    <span><button onclick="motorApi.set('stop')">Stop</button></span>
+    <span><button onclick="motorApi.set('reverse')">Reverse</button></span>
+    <span><button onclick="motorApi.set('emergency-stop')">Emergency Stop</button></span>
+    <span><button onclick="motorApi.set('reset')">Reset</button></span>
+</div>
+<div>
+    Frequency: <span><input id="freqsetbox" /></span>Hz
+    <span><button onclick="motorApi.set('frequency', getElementByid('freqsetbox').value.toString())">Set</button></span>
+    
+</div>
+<div>
+    Fixed RPM setting: <span><input id="rpmsetbox" /></span>RPM
+    <span><button onclick="motorApi.set('rpm', getElementByid('rpmsetbox').value.toString())">Set</button></span>
+</div>
+<div>
+    Custom command: <span><input id="inputbox" /></span>
+    <span><button onclick="motorApi.set('command', getElementByid('inputbox').value.toString())">Send</button></span>
+</div>
+<hr />
+<h4>Engine log</h4>
+<div id="outputbox">
+</div>
