@@ -22,7 +22,9 @@
     const setFrequency = async () => {
         const freqsetbox = document.getElementById('freqsetbox');
         const freq = parseFloat(freqsetbox.value);
-        await motorApi.set('frequency', freq.toString())
+        const request = JSON.stringify({ value: freq });
+        console.log(request);
+        await motorApi.set('frequency', request);
     }
 
     const getRpm = async () => {
@@ -33,7 +35,9 @@
     const setRpm = async () => {
         const rpmsetbox = document.getElementById('rpmsetbox');
         const rpm = parseFloat(rpmsetbox.value);
-        await motorApi.set('rpm', rpm.toString());
+        const request = JSON.stringify({ value: rpm });
+        console.log(request);
+        await motorApi.set('rpm', request);
     }
 
     const getStatus = async () => {
@@ -56,12 +60,12 @@
 </div>
 <div>
     Frequency: <span><input id="freqsetbox" /></span>Hz
-    <span><button onclick="motorApi.set('frequency', { value: parseFloat(getElementById('freqsetbox').value) })">Set</button></span>
+    <span><button onclick="setFrequency()">Set</button></span>
     
 </div>
 <div>
     Fixed RPM setting: <span><input id="rpmsetbox" /></span>RPM
-    <span><button onclick="motorApi.set('rpm', { value: parseFloat(getElementById('rpmsetbox').value) })">Set</button></span>
+    <span><button onclick="setRpm()">Set</button></span>
 </div>
 <div>
     Custom command: <span><input id="inputbox" /></span>

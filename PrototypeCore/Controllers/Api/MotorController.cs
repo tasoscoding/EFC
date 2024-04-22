@@ -1,6 +1,7 @@
 ﻿using EFC.Dto;
 using EFC.Services;
 using Microsoft.AspNetCore.Mvc;
+using Newtonsoft.Json;
 
 namespace EFC.Controllers.Api;
 
@@ -128,6 +129,8 @@ public class MotorController : ControllerBase
     {
         try
         {
+            // log input
+            Logger.Log(JsonConvert.SerializeObject(frequency));
             engineManager.SetFrequency(frequency.Value);
             return Ok();
         }
