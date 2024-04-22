@@ -56,12 +56,12 @@
 </div>
 <div>
     Frequency: <span><input id="freqsetbox" /></span>Hz
-    <span><button onclick="motorApi.set('frequency', getElementById('freqsetbox').value.toString())">Set</button></span>
+    <span><button onclick="motorApi.set('frequency', JSON.stringify({ frequency: parseFloat(getElementById('freqsetbox').value) }))">Set</button></span>
     
 </div>
 <div>
     Fixed RPM setting: <span><input id="rpmsetbox" /></span>RPM
-    <span><button onclick="motorApi.set('rpm', getElementById('rpmsetbox').value.toString())">Set</button></span>
+    <span><button onclick="motorApi.set('rpm', JSON.stringify({ frequency: parseFloat(getElementById('rpmsetbox').value) }))">Set</button></span>
 </div>
 <div>
     Custom command: <span><input id="inputbox" /></span>
