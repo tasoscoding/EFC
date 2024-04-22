@@ -40,18 +40,6 @@
         const reading = await motorApi.get('status');
         document.getElementById('statusBox').textContent = reading;
     }
-
-    const poll = async () => {
-        setInterval(async () => {
-            await Promise.all([
-                getStatus(),
-                getFrequency(),
-                getRpm(),
-            ]);
-        }, 3000);
-    };
-
-    document.addEventListener('DOMContentLoaded', poll);
 </script>
 
 <h3>EFC - Motor Control Interface</h3>
@@ -59,6 +47,7 @@
     Motor status: <span id="statusBox"></span> at <span id="freqgetbox"></span> Hz, <span id="rpmreadingbox"></span> RPM
 </div>
 <div>
+    <span><button onclick="getStatus().then(() => getFrequency()).then(() => getRpm())">Status</button></span>
     <span><button onclick="motorApi.set('start')">Start</button></span>
     <span><button onclick="motorApi.set('stop')">Stop</button></span>
     <span><button onclick="motorApi.set('reverse')">Reverse</button></span>
