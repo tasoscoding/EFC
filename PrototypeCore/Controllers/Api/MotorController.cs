@@ -123,7 +123,7 @@ public class MotorController : ControllerBase
 
     [HttpPost]
     [Route("frequency")]
-    public IActionResult SetFrequency(float frequency)
+    public IActionResult SetFrequency([FromBody] float frequency)
     {
         try
         {
@@ -145,7 +145,7 @@ public class MotorController : ControllerBase
 
     [HttpPost]
     [Route("rpm")]
-    public IActionResult SetRpmReading(float rpm)
+    public IActionResult SetRpmReading([FromBody] float rpm)
     {
         engineManager.SetRpmReading(rpm);
         return Ok();
