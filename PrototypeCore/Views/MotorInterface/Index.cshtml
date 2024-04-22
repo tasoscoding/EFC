@@ -9,8 +9,8 @@
             return response.text();
         },
         set: async (property, value = undefined) => {
-            const response = await fetch(`@(ViewBag.ApiUrl)/motor/${property}`, { method: 'POST', body: value });
-            document.getElementById('outputbox').innerHtml += (await response.text()) + '<br />';
+            const response = await fetch(`@(ViewBag.ApiUrl)/motor/${property}`, { method: 'POST', body: value, headers: { 'Content-Type': 'application/json' } });
+            document.getElementById('outputbox').innerHTML += (await response.text()) + '<br />';
         }
     };
 
@@ -56,12 +56,12 @@
 </div>
 <div>
     Frequency: <span><input id="freqsetbox" /></span>Hz
-    <span><button onclick="motorApi.set('frequency', JSON.stringify({ frequency: parseFloat(getElementById('freqsetbox').value) }))">Set</button></span>
+    <span><button onclick="motorApi.set('frequency', { value: parseFloat(getElementById('freqsetbox').value) })">Set</button></span>
     
 </div>
 <div>
     Fixed RPM setting: <span><input id="rpmsetbox" /></span>RPM
-    <span><button onclick="motorApi.set('rpm', JSON.stringify({ frequency: parseFloat(getElementById('rpmsetbox').value) }))">Set</button></span>
+    <span><button onclick="motorApi.set('rpm', { value: parseFloat(getElementById('rpmsetbox').value) })">Set</button></span>
 </div>
 <div>
     Custom command: <span><input id="inputbox" /></span>

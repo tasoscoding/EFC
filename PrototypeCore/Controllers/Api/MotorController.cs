@@ -1,4 +1,5 @@
-﻿using EFC.Services;
+﻿using EFC.Dto;
+using EFC.Services;
 using Microsoft.AspNetCore.Mvc;
 
 namespace EFC.Controllers.Api;
@@ -123,11 +124,11 @@ public class MotorController : ControllerBase
 
     [HttpPost]
     [Route("frequency")]
-    public IActionResult SetFrequency([FromBody] float frequency)
+    public IActionResult SetFrequency([FromBody] Metric frequency)
     {
         try
         {
-            engineManager.SetFrequency(frequency);
+            engineManager.SetFrequency(frequency.Value);
             return Ok();
         }
         catch (EngineMessageException ex)
@@ -145,9 +146,9 @@ public class MotorController : ControllerBase
 
     [HttpPost]
     [Route("rpm")]
-    public IActionResult SetRpmReading([FromBody] float rpm)
+    public IActionResult SetRpmReading([FromBody] Metric rpm)
     {
-        engineManager.SetRpmReading(rpm);
+        engineManager.SetRpmReading(rpm.Value);
         return Ok();
     }
 
