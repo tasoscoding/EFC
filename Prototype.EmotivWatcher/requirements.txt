@@ -1,0 +1,3 @@
+python-dispatch
+python-dotenv
+websocket-client
