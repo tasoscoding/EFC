@@ -1,3 +1,4 @@
 python-dispatch
 python-dotenv
+requests
 websocket-client

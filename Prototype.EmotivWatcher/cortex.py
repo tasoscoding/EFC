@@ -117,7 +117,7 @@ class Cortex(pydispatch.Dispatcher):
         # As default, an Emotiv self-signed certificate is required.
         # If you don't want to use the certificate,
         # please replace by the below line  by ssl_options={"cert_reqs": ssl.CERT_NONE}
-        ssl_options = {'ca_certs': "../certificates/rootCA.pem", "cert_reqs": ssl.CERT_REQUIRED}
+        ssl_options = {'ca_certs': "./certificates/rootCA.pem", "cert_reqs": ssl.CERT_REQUIRED}
 
         self.websock_thread = threading.Thread(target=self.ws.run_forever, args=(None, ssl_options), name=thread_name)
         self.websock_thread.start()

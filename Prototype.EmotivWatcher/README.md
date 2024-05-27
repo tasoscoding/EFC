@@ -24,6 +24,8 @@ To run the existing example you will need to do a few things.
    here](https://id.emotivcloud.com/eoidc/account/registration/).
 5. Then, if you have not already, you will need to log in with your Emotiv id in
    the EMOTIV Launcher.
+6. (Maybe optional) Accept the root certificate using `certutil.exe -addstore -enterprise -f "Root" .\rootCA.pem`
+   in an administrator powershell. Add a firewall rule for TCP on port 6868.
 6. Finally, the first time you run these examples, you also need to authorize
    them in the EMOTIV Launcher.
 

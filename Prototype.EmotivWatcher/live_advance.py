@@ -1,4 +1,5 @@
 import os
+import requests
 
 from dotenv import load_dotenv
 
@@ -7,6 +8,8 @@ from cortex import Cortex
 
 load_dotenv()
 
+webapi_url = os.getenv('WEBAPI_URL')
+control_server_id = os.getenv('CONTROL_SERVER_ID')
 
 class LiveAdvance:
     """
@@ -237,7 +240,22 @@ class LiveAdvance:
              the format such as {'action': 'neutral', 'power': 0.0, 'time': 1590736942.8479}
         """
         data = kwargs.get('data')
-        print('mc data: {}'.format(data))
+        action = data["action"]
+        power = float(data["power"])
+        print('{} - {}'.format(action, power))
+
+        if action != 'pull' or action != 'push':
+            return
+
+        speed_adjust = 0.0
+        if action == 'push':
+            speed_adjust = power
+        elif action == 'pull':
+            speed_adjust = -power
+
+        requests.post(
+            f'{webapi_url}/control-servers/{control_server_id}/frequency',
+            json={'difference': speed_adjust})
 
     def on_get_mc_active_action_done(self, *args, **kwargs):
         data = kwargs.get('data')
