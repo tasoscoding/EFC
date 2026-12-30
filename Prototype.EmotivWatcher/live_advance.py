@@ -244,7 +244,7 @@ class LiveAdvance:
         power = float(data["power"])
         print('{} - {}'.format(action, power))
 
-        if action != 'pull' or action != 'push':
+        if action not in ('pull', 'push'):
             return
 
         speed_adjust = 0.0
